@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0056b3;
+  --color-brand-orange: #ff6a00;
+  --color-brand-gray: #f8f9fa;
+}
+
+@layer base {
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-blue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-all active:scale-95 shadow-md shadow-blue-600/10;
+  }
+  
+  .btn-accent {
+    @apply bg-brand-orange hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg transition-all active:scale-95 shadow-md shadow-orange-600/10;
+  }
+
+  .card-ecommerce {
+    @apply bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg hover:border-blue-100 transition-all duration-300;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 rounded-full hover:bg-gray-300 transition-colors;
+  }
+}
